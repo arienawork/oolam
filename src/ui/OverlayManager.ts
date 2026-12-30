@@ -162,7 +162,7 @@ export class OverlayManager {
                 <h2 class="board-title">Quit OoLam?</h2>
                 <p class="board-subtitle">Are you sure you want to exit the game?</p>
               </div>
-              <p style="text-align:center;font-size:clamp(13px,1.7vw,17px);margin:0;">
+              <p class="board-body-text">
                 Your current session progress will stop if you leave.
               </p>
               <div class="board-footer-center">
@@ -448,11 +448,11 @@ export class OverlayManager {
             <p class="board-subtitle">Level ${this.store.currentLevel} · Health: ${this.store.health}/5</p>
           </div>
 
-          <div class="board-footer-center" style="flex-direction:column;gap:10px;">
-            <button id="pause-resume" class="wood-btn wood-btn--primary" style="min-width:220px;" type="button">Resume Adventure</button>
-            <button id="pause-restart" class="wood-btn" style="min-width:220px;" type="button">Restart Level ${this.store.currentLevel}</button>
-            <button id="pause-htp" class="wood-btn" style="min-width:220px;" type="button">How to Play</button>
-            <button id="pause-home" class="wood-btn wood-btn--danger" style="min-width:220px;" type="button">Return Home</button>
+          <div class="pause-actions">
+            <button id="pause-resume" class="wood-btn wood-btn--primary" type="button">Resume Adventure</button>
+            <button id="pause-restart" class="wood-btn" type="button">Restart Level ${this.store.currentLevel}</button>
+            <button id="pause-htp" class="wood-btn" type="button">How to Play</button>
+            <button id="pause-home" class="wood-btn wood-btn--danger" type="button">Return Home</button>
           </div>
 
           <div></div>
@@ -506,7 +506,7 @@ export class OverlayManager {
           </div>
 
           <div class="board-footer-right">
-            <span style="font-size:clamp(12px,1.4vw,15px);color:#fff2c6;font-weight:700;">View Health Facts</span>
+            <span class="footer-hint">View Health Facts</span>
             <button id="reward-continue" class="square-action-btn" type="button" aria-label="Continue to plant facts" title="Continue">
               <img src="./assets/ui/btn-continue.png" alt="Continue" />
             </button>
@@ -552,7 +552,7 @@ export class OverlayManager {
           </div>
 
           <div class="board-footer-right">
-            <span style="font-size:clamp(12px,1.4vw,15px);color:#fff2c6;font-weight:700;">${nextHint}</span>
+            <span class="footer-hint">${nextHint}</span>
             <button id="benefits-confirm" class="square-action-btn" type="button" aria-label="${nextHint}" title="${nextHint}">
               <img src="./assets/ui/btn-check.png" alt="Confirm" />
             </button>
@@ -797,7 +797,7 @@ export class OverlayManager {
             <p class="board-subtitle">The game session has ended safely.</p>
           </div>
 
-          <p style="text-align:center;font-size:clamp(13px,1.7vw,17px);margin:0;line-height:1.45;">
+          <p class="board-body-text">
             You can close this browser tab whenever you like, or return to the title screen to play again.
           </p>
 
