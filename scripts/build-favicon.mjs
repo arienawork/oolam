@@ -9,7 +9,7 @@ const svgBg = Buffer.from(`
       <stop offset="0%" stop-color="#537538"/>
       <stop offset="100%" stop-color="#2F4621"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="38%" r="46%">
+    <radialGradient id="glow" cx="50%" cy="50%" r="48%">
       <stop offset="0%" stop-color="#FFF4B8" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#FFF4B8" stop-opacity="0"/>
     </radialGradient>
@@ -19,22 +19,21 @@ const svgBg = Buffer.from(`
 </svg>
 `);
 
-// Scale pixel player cleanly with nearest-neighbor (40x63 -> 80x126 -> crisp pixels!)
-const playerBuf = await sharp(path.resolve('public/assets/sprites/player-walk1.png'))
-  .resize(96, 136, { fit: 'contain', kernel: 'nearest', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-  .png()
-  .toBuffer();
-
-// Scale OoLam yellow logo cleanly across the bottom of the badge
+// Scale OoLam yellow logo cleanly centered inside the badge
+const logoW = 224;
+const logoH = 110;
 const logoBuf = await sharp(path.resolve('public/assets/ui/logo.png'))
-  .resize(212, 82, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+  .resize(logoW, logoH, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
   .png()
   .toBuffer();
 
 const favicon256 = await sharp(svgBg)
   .composite([
-    { input: playerBuf, left: Math.round((size - 96) / 2), top: 24 },
-    { input: logoBuf, left: Math.round((size - 212) / 2), top: 156 },
+    {
+      input: logoBuf,
+      left: Math.round((size - logoW) / 2),
+      top: Math.round((size - logoH) / 2),
+    },
   ])
   .png()
   .toBuffer();
@@ -43,4 +42,4 @@ await sharp(favicon256).toFile(path.resolve('public/favicon.png'));
 await sharp(favicon256).resize(180, 180).png().toFile(path.resolve('public/apple-touch-icon.png'));
 await sharp(favicon256).resize(32, 32).png().toFile(path.resolve('public/favicon-32x32.png'));
 
-console.log('Generated favicon.png, favicon-32x32.png, and apple-touch-icon.png!');
+console.log('Generated OoLam-only favicon.png, favicon-32x32.png, and apple-touch-icon.png!');
