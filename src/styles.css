@@ -26,7 +26,10 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
   background: radial-gradient(circle at 50% 30%, #2c3e20 0%, #172310 100%);
   font-family: 'Nunito', system-ui, -apple-system, sans-serif;
   color: var(--text-light);
@@ -48,19 +51,23 @@ button:focus-visible {
 
 .app-shell {
   width: 100vw;
+  width: 100dvw;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
 }
 
 /* 16:9 proportionally scaled stage that never stretches art */
 .game-stage {
   position: relative;
-  width: min(100%, calc((100vh - 16px) * 16 / 9));
+  width: min(100%, calc((100dvh - 12px) * 16 / 9));
   aspect-ratio: 16 / 9;
   max-width: 1200px;
+  max-height: 100%;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(232, 206, 152, 0.28);
@@ -1013,7 +1020,104 @@ button:focus-visible {
   font-weight: 700;
 }
 
-/* Narrow screen responsiveness (2x2 quiz answers) */
+/* ========================================================================
+   ROTATE-PHONE PORTRAIT PROMPT OVERLAY
+   ======================================================================== */
+.rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    linear-gradient(rgba(22, 34, 14, 0.78), rgba(22, 34, 14, 0.86)),
+    url('/assets/bg/forest.webp') center / cover no-repeat;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+
+.rotate-overlay.is-visible {
+  display: flex;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.rotate-card {
+  width: min(92vw, 390px);
+  background: linear-gradient(180deg, #b18d56 0%, #8e6c3d 100%);
+  border: 6px solid #d2ad6e;
+  outline: 3px solid #5b3f1e;
+  border-radius: 24px;
+  padding: 26px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.rotate-logo {
+  width: 155px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(40, 24, 6, 0.45));
+}
+
+.rotate-phone-anim {
+  width: 86px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.rotate-svg {
+  width: 100%;
+  height: 100%;
+  animation: phoneTilt 2.4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes phoneTilt {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  50%,
+  75% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.rotate-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 25px;
+  margin: 0;
+  color: #ffe32c;
+  text-shadow: 0 2px 5px rgba(45, 28, 8, 0.6);
+}
+
+.rotate-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.42;
+  color: #fffdf5;
+  font-weight: 700;
+}
+
+.rotate-dismiss-btn {
+  margin-top: 6px;
+  font-size: 14px;
+  padding: 8px 18px;
+}
+
+/* ========================================================================
+   MOBILE & SHORT-LANDSCAPE RESPONSIVE TUNING
+   ======================================================================== */
 @media (max-width: 640px) {
   .quiz-answers-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1033,5 +1137,240 @@ button:focus-visible {
   .touch-jump {
     width: 56px;
     height: 56px;
+  }
+}
+
+/* Compact phones in landscape (e.g. 667x375, 844x390, 915x412) */
+@media (max-height: 480px) {
+  .app-shell {
+    padding: 0 max(2px, env(safe-area-inset-right)) 0 max(2px, env(safe-area-inset-left));
+  }
+
+  .game-stage {
+    width: min(100%, calc(100dvh * 16 / 9));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .icon-pill {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .touch-controls {
+    inset: auto max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+
+  .touch-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+    border-width: 2.5px;
+  }
+
+  .touch-jump {
+    width: 54px;
+    height: 54px;
+    font-size: 20px;
+  }
+
+  .wood-board {
+    width: min(92%, 780px);
+    max-height: 94%;
+    padding: 3.2% 4.5%;
+  }
+
+  .wood-board--quiz {
+    width: min(95%, 820px);
+    max-height: 96%;
+    padding: 2.6% 3.8%;
+  }
+
+  .board-title {
+    font-size: clamp(15px, 2.4vw, 22px);
+  }
+
+  .board-subtitle {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .facts-list {
+    gap: 4px;
+  }
+
+  .facts-list li {
+    padding: 4px 9px;
+    font-size: clamp(10px, 1.35vw, 12.5px);
+    line-height: 1.24;
+  }
+
+  .benefits-photo {
+    width: clamp(62px, 13%, 96px);
+  }
+
+  .benefits-name {
+    font-size: clamp(14px, 2.1vw, 19px);
+  }
+
+  .benefits-sci {
+    font-size: 10.5px;
+  }
+
+  .congrats-heading {
+    font-size: clamp(16px, 2.6vw, 24px);
+  }
+
+  .congrats-photo {
+    width: clamp(92px, 20%, 140px);
+  }
+
+  .square-action-btn {
+    width: 40px;
+  }
+
+  .wood-btn {
+    padding: 5px 12px;
+    font-size: 12.5px;
+    border-width: 2px;
+    border-radius: 10px;
+  }
+
+  .help-card {
+    padding: 8px 6px;
+    gap: 3px;
+    max-height: 135px;
+  }
+
+  .help-card-icon {
+    font-size: 20px;
+  }
+
+  .help-card-title {
+    font-size: 13.5px;
+  }
+
+  .help-card-desc {
+    font-size: 10px;
+  }
+
+  .htp-grid {
+    gap: 6px;
+    margin: 5px 0;
+  }
+
+  .htp-item {
+    padding: 6px 8px;
+  }
+
+  .htp-item h4 {
+    font-size: 12px;
+  }
+
+  .htp-item p {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .info-body {
+    gap: 6px;
+    margin: 4px 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .info-tab {
+    padding: 4px;
+    font-size: 9.5px;
+  }
+
+  .info-tab-thumb {
+    width: 30px;
+  }
+
+  .info-detail {
+    padding: 6px 10px;
+    gap: 10px;
+  }
+
+  .info-detail-photo {
+    width: 68px;
+  }
+
+  .info-detail-text h3 {
+    font-size: 13.5px;
+  }
+
+  .info-detail-text ol {
+    font-size: 10.5px;
+    line-height: 1.24;
+  }
+
+  .quiz-hud-row {
+    padding: 4px 8px;
+  }
+
+  .quiz-stat {
+    font-size: clamp(11.5px, 1.6vw, 15px);
+    gap: 5px;
+  }
+
+  .quiz-stat img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .quiz-question-bar {
+    font-size: clamp(13px, 1.9vw, 18px);
+    margin: 3px 0 2px;
+  }
+
+  .quiz-photo-box {
+    width: clamp(120px, 34%, 220px);
+    height: clamp(82px, 36%, 135px);
+    padding: 5px;
+    border-width: 3px;
+  }
+
+  .quiz-feedback {
+    min-height: 16px;
+    font-size: 11.5px;
+  }
+
+  .quiz-answer-btn {
+    padding: 6px 6px;
+    font-size: 11.5px;
+    border-width: 2px;
+  }
+
+  .finish-plants-row {
+    gap: 6px;
+    margin: 6px 0;
+  }
+
+  .finish-plant-chip {
+    padding: 4px;
+    font-size: 9.5px;
+  }
+
+  .finish-plant-chip img {
+    width: 40px;
+  }
+
+  .result-stats-row {
+    gap: 10px;
+    margin: 8px 0;
+  }
+
+  .result-stat-box {
+    padding: 7px 14px;
+    min-width: 96px;
+  }
+
+  .result-stat-value {
+    font-size: 18px;
   }
 }

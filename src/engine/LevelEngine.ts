@@ -1139,7 +1139,13 @@ export class LevelEngine {
 
     // 4. Subtle first-run controls hint on Level 1 before moving
     if (this.level.id === 1 && !this.hasMovedOnce) {
-      const hint = 'Move: ← → or A / D   ·   Jump: Space / ↑ / W';
+      const isTouch =
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0 ||
+        window.matchMedia('(pointer: coarse)').matches;
+      const hint = isTouch
+        ? 'Use ◀ ▶ to move   ·   Tap ▲ to jump'
+        : 'Move: ← → or A / D   ·   Jump: Space / ↑ / W';
       ctx.font = '700 14px "Nunito", sans-serif';
       const w = ctx.measureText(hint).width + 32;
       const x = (VIEW_WIDTH - w) / 2;
