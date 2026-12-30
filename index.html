@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>OoLam — 2D Educational Platformer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <div id="stage" class="game-stage" role="application" aria-label="OoLam Educational Platformer">
+        <canvas id="game-canvas" width="960" height="540" aria-label="OoLam gameplay canvas"></canvas>
+
+        <!-- In-game HUD utility bar (top-right during gameplay) -->
+        <div id="hud-controls" class="hud-controls hidden">
+          <button id="btn-mute" class="icon-pill" type="button" aria-label="Toggle sound" title="Toggle Sound (M)">
+            🔊
+          </button>
+          <button id="btn-pause" class="icon-pill" type="button" aria-label="Pause game" title="Pause (Esc)">
+            ⏸
+          </button>
+        </div>
+
+        <!-- Mobile / Landscape Touch Controls -->
+        <div id="touch-controls" class="touch-controls hidden" aria-label="Touch movement controls">
+          <div class="touch-left-group">
+            <button id="touch-left" class="touch-btn" type="button" aria-label="Move left">◀</button>
+            <button id="touch-right" class="touch-btn" type="button" aria-label="Move right">▶</button>
+          </div>
+          <div class="touch-right-group">
+            <button id="touch-jump" class="touch-btn touch-jump" type="button" aria-label="Jump">▲</button>
+          </div>
+        </div>
+
+        <!-- Overlay container for Home, Menus, Rewards, Benefits, Finish, Quiz, Pause, Exited -->
+        <div id="overlay-root" class="overlay-root"></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
