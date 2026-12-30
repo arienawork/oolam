@@ -5,3 +5,6 @@ raw-assets/
 *.log
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
